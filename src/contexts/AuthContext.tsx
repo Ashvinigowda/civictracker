@@ -14,24 +14,25 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export { AuthContext };
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem("auth");
-      if (stored) {
-        const { user, token } = JSON.parse(stored);
-        setUser(user);
-        setToken(token);
-      }
-    } catch (err) {
-      console.error("Error loading auth from localStorage:", err);
-      localStorage.removeItem("auth");
+function readStoredAuth(): { user: User | null; token: string | null } {
+  try {
+    const stored = localStorage.getItem("auth");
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      return { user: parsed.user ?? null, token: parsed.token ?? null };
     }
-  }, []);
+  } catch (err) {
+    console.error("Error loading auth from localStorage:", err);
+    localStorage.removeItem("auth");
+  }
+  return { user: null, token: null };
+}
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const initialAuth = readStoredAuth();
+  const [user, setUser] = useState<User | null>(initialAuth.user);
+  const [token, setToken] = useState<string | null>(initialAuth.token);
+  const navigate = useNavigate();
 
   const save = (user: User, token: string) => {
     setUser(user);

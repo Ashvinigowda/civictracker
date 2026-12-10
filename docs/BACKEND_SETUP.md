@@ -41,7 +41,12 @@ pip install -r requirements.txt
 
 ### 4. Start All Services
 
-Start each service in its own terminal:
+**One-command demo launcher (starts YOLO, Backend, and Frontend and opens the browser):**
+```bash
+make demo
+```
+
+Or start each service in its own terminal:
 
 **Terminal 1 - YOLO Service:**
 ```bash

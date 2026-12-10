@@ -309,23 +309,25 @@ app.patch('/api/issues/:id/assign', writeLimiter, authenticate, authorize('ADMIN
   }
 });
 
-// connect to Mongo and start server
-mongoose
-  .connect(process.env.MONGO_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
-  .then(() => {
-    console.log('MongoDB connected');
-    app.listen(PORT, () => {
-      console.log(`Backend running on http://localhost:${PORT}`);
-      console.log(`MongoDB connected: ${mongoose.connection.readyState === 1 ? 'Yes' : 'No'}`);
-      console.log(`YOLO Service expected at: http://localhost:5001`);
+// connect to Mongo and start server when run directly
+if (require.main === module) {
+  mongoose
+    .connect(process.env.MONGO_URI, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    })
+    .then(() => {
+      console.log('MongoDB connected');
+      app.listen(PORT, () => {
+        console.log(`Backend running on http://localhost:${PORT}`);
+        console.log(`MongoDB connected: ${mongoose.connection.readyState === 1 ? 'Yes' : 'No'}`);
+        console.log(`YOLO Service expected at: http://localhost:5001`);
+      });
+    })
+    .catch((err) => {
+      console.error('MongoDB connection error:', err);
     });
-  })
-  .catch((err) => {
-    console.error('MongoDB connection error:', err);
-  });
+}
 
 // Test text classification endpoint
 app.post('/api/classify-text', writeLimiter, async (req, res) => {
@@ -364,3 +366,14 @@ app.post('/api/test-classify', writeLimiter, upload.single('image'), async (req,
     res.status(500).json({ error: 'Classification failed' });
   }
 });
+
+module.exports = {
+  app,
+  isValidString,
+  isValidEmail,
+  VALID_ROLES,
+  authenticate,
+  authorize,
+  transformIssue,
+  addNotification,
+};

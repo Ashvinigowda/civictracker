@@ -33,6 +33,9 @@ jobs:
       - name: Run unit tests
         run: pnpm test
 
+      - name: Lint codebase
+        run: pnpm run lint
+
       - name: TypeScript check
         run: pnpm exec tsc --noEmit
 
@@ -40,7 +43,7 @@ jobs:
         run: pnpm run build
 
   backend:
-    name: Backend (Syntax & Dependency Check)
+    name: Backend (Tests & Syntax Check)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -63,8 +66,11 @@ jobs:
           node --check models/Issue.js
           node --check models/User.js
 
+      - name: Run backend unit tests
+        run: npm test
+
   yolo-service:
-    name: YOLO Service (Python Syntax Check)
+    name: YOLO Service (Tests & Syntax Check)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -75,5 +81,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install lightweight test dependencies
+        run: pip install Flask==3.1.3 flask-cors==6.0.5 pytest
+
       - name: Compile Python sources
         run: python -m py_compile yolo-service/app.py
+
+      - name: Run YOLO service unit tests
+        run: python -m pytest yolo-service/test_app.py -v

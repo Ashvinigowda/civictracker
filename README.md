@@ -80,39 +80,54 @@ CivicTrack AI is a modern civic engagement platform that bridges the gap between
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) v18 or higher
-- [npm](https://www.npmjs.com/) (or [Bun](https://bun.sh/) for faster installs)
+- [pnpm](https://pnpm.io/) (`corepack enable` or see the [pnpm installation guide](https://pnpm.io/installation))
+- [Python](https://www.python.org/) 3.10+ (for `yolo-service/`)
+- [MongoDB](https://www.mongodb.com/) (local or MongoDB Atlas URI in `server/.env`)
+- **GNU Make** (required to run `make demo` and other `Makefile` shortcuts)
 
-### Installation
+> **Need to install `make`?**
+> - **Windows:** `winget install GnuWin32.Make` (or `scoop install make` / `choco install make`)
+> - **macOS:** `xcode-select --install` (or `brew install make`)
+> - **Ubuntu / Debian:** `sudo apt-get install build-essential`
+> - **Fedora / RHEL:** `sudo dnf install make`
+
+### One-Command Demo Launch (`make demo`)
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Ashvinigowda/civictrack-ai.git
+git clone https://github.com/Ashvinigowda/civictracker.git
 
 # 2. Navigate into the project directory
-cd civictrack-ai
+cd civictracker
 
-# 3. Install dependencies
-npm install
+# 3. Install frontend, backend, and Python dependencies
+make install
 
-# 4. Start the development server
-npm run dev
+# 4. Configure backend environment variables (add your MONGO_URI)
+cp server/.env.example server/.env
+
+# 5. Launch YOLO (:5001), Backend (:5000), and Frontend (:8080) and open the browser
+make demo
 ```
 
-The app will be available at **http://localhost:5173**
+Once ready, **http://localhost:8080** opens automatically in your default browser. Press `Ctrl+C` in the terminal to stop all services cleanly.
+
+*(If you don't have `make` installed yet, you can also run `node scripts/demo.mjs` directly.)*
 
 ---
 
-## Available Scripts
+## Available Make Targets & Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start the development server with hot-reload |
-| `npm run build` | Build the production bundle |
-| `npm run build:dev` | Build in development mode |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Lint the codebase with ESLint |
-| `npm run test` | Run unit tests with Vitest (single run) |
-| `npm run test:watch` | Run tests in watch mode |
+| `make demo` | Start YOLO, Backend, and Frontend and open `http://localhost:8080` |
+| `make dev` | Start all three services without opening a browser tab |
+| `make install` | Install frontend (`pnpm`), backend Node, and Python (`pip`) dependencies |
+| `make test` | Run frontend (`vitest`), backend (`node --test`), and YOLO (`pytest`) test suites |
+| `make lint` | Run ESLint on the frontend |
+| `make typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
+| `make build` | Build the production frontend bundle (`vite build`) |
+| `pnpm run preview` | Preview the built production frontend locally |
 
 ---
 
@@ -122,8 +137,11 @@ The app will be available at **http://localhost:5173**
 civictrack-ai/
 ├── docs/                    # Project documentation & guides (see docs/README.md)
 ├── public/                  # Static assets, sitemap.xml, robots.txt
-├── server/                  # Express.js backend & MongoDB models
-├── yolo-service/            # Flask + YOLOv8 AI classification service
+├── scripts/
+│   └── demo.mjs             # Cross-platform launcher used by `make demo`
+├── server/                  # Express.js backend, MongoDB models & API tests
+│   └── test/                # Backend unit & API tests (node --test)
+├── yolo-service/            # Flask + YOLOv8 AI service & pytest suite
 ├── src/                     # Frontend React + TypeScript application
 │   ├── components/          # Shared UI components (Navbar, Footer, Layout, SEO)
 │   ├── contexts/            # AuthContext provider
@@ -132,7 +150,8 @@ civictrack-ai/
 │   ├── lib/                 # API client & utilities (api.ts, utils.ts)
 │   ├── locales/             # i18n translations (en, hi, kn)
 │   └── pages/               # Application route pages
-├── test/                    # Unit & component test suites (Vitest + RTL)
+├── test/                    # Frontend unit & component test suites (Vitest + RTL)
+├── Makefile                 # Project task runner (`make demo`, `make test`, etc.)
 ├── components.json          # shadcn/ui configuration
 ├── tailwind.config.ts       # Tailwind CSS configuration
 ├── vite.config.ts           # Vite bundler configuration
@@ -190,14 +209,15 @@ Full documentation for reviewers and contributors is available in the [**docs/**
 ## Testing
 
 ```bash
-# Run all tests once
-pnpm test
+# Run all frontend, backend, and YOLO service tests
+make test
 
-# Run tests in interactive watch mode
+# Or run frontend tests only
+pnpm test
 pnpm run test:watch
 ```
 
-Tests are located in `test/` (and `src/test/`) and use [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+Frontend tests live in `test/` (and `src/test/`) using [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/), backend tests live in `server/test/` using `node --test`, and AI service tests live in `yolo-service/test_app.py` using `pytest`.
 
 
 ## Contributing & Governance
