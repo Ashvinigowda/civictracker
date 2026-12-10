@@ -1,7 +1,7 @@
 Flask==3.1.3
 flask-cors==6.0.5
 torch>=2.14.1
-torchvision>=0.29.0
+torchvision>=0.29.2
 ultralytics>=8.4.184
 opencv-python>=5.0.0.93
 Pillow>=13.0.0
