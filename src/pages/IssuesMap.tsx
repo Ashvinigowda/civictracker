@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
+import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type CivicIssue } from "@/data/mockData";
 import { getIssues } from "@/lib/api";
@@ -48,6 +49,11 @@ export default function IssuesMap() {
 
   return (
     <Layout>
+      <SEO
+        title="Public Issues Map | CivicTrack AI"
+        description="Explore all reported civic issues across your city on an interactive live map with color-coded pending, in-progress, and resolved status markers."
+        path="/map"
+      />
       <div className="container mx-auto px-6 py-24 min-h-[90vh]">
         <div className="mb-12 text-center lg:text-left">
           <h1 className="text-6xl font-heading font-normal mb-4 text-foreground tracking-tight">Public Issues <span className="italic text-primary">Map.</span></h1>

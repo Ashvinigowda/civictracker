@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Layout } from "@/components/Layout";
@@ -76,6 +77,11 @@ export default function Index() {
 
   return (
     <Layout>
+      <SEO
+        title="CivicTrack AI — AI-Powered Civic Issue Reporting & Tracking"
+        description="Report civic issues like potholes, garbage, water leaks, and streetlight damage with AI detection. Track complaints in real time on the CivicTrack AI public map."
+        path="/"
+      />
       {/* Hero */}
       <section className="relative min-h-[90vh] flex items-center pt-24 pb-12 overflow-hidden">
         <div className="absolute inset-0 bg-background -z-20"></div>

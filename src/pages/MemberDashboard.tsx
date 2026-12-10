@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -50,6 +51,12 @@ export default function MemberDashboard() {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <SEO
+        title="Department Member Dashboard | CivicTrack AI"
+        description="Department portal for municipal staff to view assigned civic complaints, update resolution statuses, and upload proof of completion."
+        path="/member"
+        robots="noindex, nofollow"
+      />
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-heading font-bold">Member Dashboard</h1>
         <div className="flex items-center gap-4">

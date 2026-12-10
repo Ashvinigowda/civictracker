@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -68,6 +69,12 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen flex">
+      <SEO
+        title="Admin Dashboard | CivicTrack AI"
+        description="Municipal admin control panel for reviewing civic complaints, assigning issues to departments, monitoring live statistics, and managing notifications."
+        path="/admin"
+        robots="noindex, nofollow"
+      />
       {/* Sidebar */}
       <aside className="w-64 bg-sidebar text-sidebar-foreground flex-shrink-0 hidden md:flex flex-col">
         <div className="p-5 flex items-center gap-2 font-heading font-bold text-lg text-sidebar-primary-foreground">

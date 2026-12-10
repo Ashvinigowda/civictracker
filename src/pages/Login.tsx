@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/use-toast";
@@ -22,6 +23,12 @@ export default function Login() {
 
   return (
     <div className="container mx-auto px-4 py-12 max-w-md">
+      <SEO
+        title="Login | CivicTrack AI"
+        description="Sign in to your CivicTrack AI account to manage civic issue assignments, department updates, and municipal resolution workflows."
+        path="/login"
+        robots="noindex, nofollow"
+      />
       <h1 className="text-2xl font-heading font-bold mb-6">Login</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>

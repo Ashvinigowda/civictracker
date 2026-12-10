@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
+import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -79,6 +80,11 @@ export default function TrackComplaint() {
 
   return (
     <Layout>
+      <SEO
+        title="Track Complaint Status | CivicTrack AI"
+        description="Look up any CivicTrack AI complaint by its unique tracking ID to view live resolution progress, department assignment, and status updates."
+        path="/track"
+      />
       <div className="container mx-auto px-6 py-24 min-h-[90vh]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
           

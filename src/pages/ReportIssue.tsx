@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
+import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -101,6 +102,11 @@ export default function ReportIssue() {
 
   return (
     <Layout>
+      <SEO
+        title="Report a Civic Issue | CivicTrack AI"
+        description="Submit a civic complaint with photo upload and location details. CivicTrack AI automatically classifies potholes, garbage, water leaks, and streetlight issues."
+        path="/report"
+      />
       <div className="container mx-auto px-6 py-24 relative">
         <AnimatePresence mode="wait">
           {submittedId ? (
