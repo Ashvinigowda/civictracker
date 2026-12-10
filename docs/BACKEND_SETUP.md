@@ -40,18 +40,8 @@ pip install -r requirements.txt
 ```
 
 ### 4. Start All Services
-**Windows:**
-```cmd
-start-all.bat
-```
 
-**Linux/Mac:**
-```bash
-chmod +x start-all.sh
-./start-all.sh
-```
-
-Or start individually:
+Start each service in its own terminal:
 
 **Terminal 1 - YOLO Service:**
 ```bash

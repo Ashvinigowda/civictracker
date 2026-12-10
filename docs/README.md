@@ -12,7 +12,7 @@ Welcome to the **CivicTrack AI** documentation hub. This directory contains arch
 | [**API Reference**](./API_REFERENCE.md) | Backend & Frontend Devs | Complete REST API specification for Auth, Issues, Notifications, Rate Limiting, and the YOLOv8 AI proxy |
 | [**Frontend Guide**](./FRONTEND_GUIDE.md) | Frontend Devs & Reviewers | React/Vite app structure, route protection, state management, i18n, SEO/Open Graph setup, and unit testing |
 | [**Backend & Full-Stack Setup**](./BACKEND_SETUP.md) | New Contributors | Local MongoDB / Atlas setup, Python YOLO service setup, and multi-terminal startup instructions |
-| [**Deployment Guide**](./DEPLOYMENT.md) | DevOps & Reviewers | Multi-service `Dockerfile`, startup scripts (`start-all.sh` / `start-all.bat`), environment variables, and production SEO checklist |
+| [**Deployment Guide**](./DEPLOYMENT.md) | DevOps & Reviewers | Multi-service `Dockerfile`, environment variables, and production SEO checklist |
 | [**Changelog**](./CHANGELOG.md) | Everyone | Release history and `v1.0.0` summary |
 | [**Contributing Guide**](../CONTRIBUTING.md) | Contributors | Branching, commit conventions, verification checks (`vitest`, `tsc`, `eslint`, `vite build`), and PR checklist |
 | [**Code of Conduct**](../CODE_OF_CONDUCT.md) | Community & Maintainers | Contributor Covenant v2.1 standards and enforcement guidelines |

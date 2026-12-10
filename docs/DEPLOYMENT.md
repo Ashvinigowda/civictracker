@@ -1,6 +1,6 @@
 # Deployment Guide
 
-CivicTrack AI can be run locally with the helper scripts (`start-all.sh` / `start-all.bat`) or packaged as a single multi-service container using the root `Dockerfile`.
+CivicTrack AI can be run locally across three terminals (see [Backend Setup](./BACKEND_SETUP.md)) or packaged as a single multi-service container using the root `Dockerfile`.
 
 ---
 
