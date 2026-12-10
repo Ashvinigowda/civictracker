@@ -1,5 +1,6 @@
 # CivicTrack AI
 
+[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](./docs/CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENCE)
 ![React](https://img.shields.io/badge/react-%2320232a.svg?logo=react&logoColor=%2361DAFB)
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?logo=typescript&logoColor=white)
@@ -119,28 +120,19 @@ The app will be available at **http://localhost:5173**
 
 ```
 civictrack-ai/
-├── public/                  # Static assets
-├── src/
-│   ├── components/          # Shared UI components
-│   │   ├── ui/              # shadcn/ui primitives
-│   │   ├── Navbar.tsx       # Top navigation bar
-│   │   ├── Footer.tsx       # Site footer
-│   │   ├── Layout.tsx       # Page layout wrapper
-│   │   └── NavLink.tsx      # Active-aware navigation link
-│   ├── data/
-│   │   └── mockData.ts      # Mock issues, notifications & types
+├── docs/                    # Project documentation & guides (see docs/README.md)
+├── public/                  # Static assets, sitemap.xml, robots.txt
+├── server/                  # Express.js backend & MongoDB models
+├── yolo-service/            # Flask + YOLOv8 AI classification service
+├── src/                     # Frontend React + TypeScript application
+│   ├── components/          # Shared UI components (Navbar, Footer, Layout, SEO)
+│   ├── contexts/            # AuthContext provider
+│   ├── data/                # Mock issues, notifications & types
 │   ├── hooks/               # Custom React hooks
-│   ├── lib/                 # Utility functions (e.g., cn helper)
-│   ├── pages/
-│   │   ├── Index.tsx        # Home / landing page
-│   │   ├── ReportIssue.tsx  # Complaint submission form
-│   │   ├── TrackComplaint.tsx # Complaint status lookup
-│   │   ├── IssuesMap.tsx    # Public issues map
-│   │   ├── AdminDashboard.tsx # Admin management panel
-│   │   └── NotFound.tsx     # 404 page
-│   ├── App.tsx              # Root component & route definitions
-│   ├── main.tsx             # React DOM entry point
-│   └── index.css            # Global styles & design tokens
+│   ├── lib/                 # API client & utilities (api.ts, utils.ts)
+│   ├── locales/             # i18n translations (en, hi, kn)
+│   └── pages/               # Application route pages
+├── test/                    # Unit & component test suites (Vitest + RTL)
 ├── components.json          # shadcn/ui configuration
 ├── tailwind.config.ts       # Tailwind CSS configuration
 ├── vite.config.ts           # Vite bundler configuration
@@ -181,28 +173,36 @@ CivicTrack AI uses a custom Tailwind design system built around civic clarity an
 
 ---
 
+## Documentation
+
+Full documentation for reviewers and contributors is available in the [**docs/**](./docs/README.md) folder:
+
+- [**Documentation Index**](./docs/README.md) — Overview & quick navigation
+- [**System Architecture**](./docs/ARCHITECTURE.md) — Service topology, state machines, AI flow & ER diagrams
+- [**API Reference**](./docs/API_REFERENCE.md) — REST endpoints, rate limits, auth & YOLO service
+- [**Frontend Guide**](./docs/FRONTEND_GUIDE.md) — Routes, RBAC, i18n, SEO & testing
+- [**Backend Setup**](./docs/BACKEND_SETUP.md) — MongoDB, Express & YOLO local setup
+- [**Deployment Guide**](./docs/DEPLOYMENT.md) — Docker, environment variables & production checklist
+- [**Changelog**](./docs/CHANGELOG.md) — Version history (`v1.0.0`)
+
+---
+
 ## Testing
 
 ```bash
 # Run all tests once
-npm run test
+pnpm test
 
 # Run tests in interactive watch mode
-npm run test:watch
+pnpm run test:watch
 ```
 
-Tests are located in `src/test/` and use [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+Tests are located in `test/` (and `src/test/`) and use [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
 
 
-## Contributing
+## Contributing & Governance
 
-Contributions, bug reports, and feature requests are welcome!
-
-1. Fork the repository
-2. Create a new branch: `git checkout -b feature/your-feature-name`
-3. Commit your changes: `git commit -m "feat: add your feature"`
-4. Push to your branch: `git push origin feature/your-feature-name`
-5. Open a Pull Request
+Contributions, bug reports, and feature requests are welcome! Please read our [**Contributing Guide**](./CONTRIBUTING.md), [**Code of Conduct**](./CODE_OF_CONDUCT.md), and [**Security Policy**](./SECURITY.md) before getting started.
 
 ## License
 
