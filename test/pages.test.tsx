@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -59,6 +61,7 @@ function renderWithProviders(ui: React.ReactNode, initialEntries = ["/"]) {
 describe("Pages and endpoints", () => {
   beforeEach(() => {
     localStorage.clear();
+    document.documentElement.classList.remove("dark");
     vi.restoreAllMocks();
     document.head.innerHTML = "";
     document.title = "";
@@ -150,9 +153,25 @@ describe("Pages and endpoints", () => {
     const markers = await screen.findAllByTestId("map-marker");
     expect(markers).toHaveLength(2);
 
+    const issueListCard = screen.getByText(mockIssues[0].location).closest("button");
+    expect(issueListCard).not.toBeNull();
+    expect(issueListCard).not.toHaveClass("hover:bg-black/5");
+    expect(issueListCard).toHaveClass("hover:bg-muted/60");
+
     fireEvent.click(markers[0]);
     expect(await screen.findByText(/Reported on 2026-02-15/i)).toBeInTheDocument();
     expect(screen.getByText(mockIssues[0].description)).toBeInTheDocument();
+
+    const closeButton = screen.getByRole("button", { name: "Close issue details" });
+    expect(closeButton).not.toHaveClass("hover:bg-black/5");
+    expect(closeButton).toHaveClass("hover:bg-muted/60");
+  });
+
+  it("index.css defines dark mode rules for progress badge and Leaflet map", () => {
+    const css = fs.readFileSync(path.resolve(process.cwd(), "src/index.css"), "utf-8");
+    expect(css).toMatch(/\.civic-badge-progress\s*\{[^}]*dark:/s);
+    expect(css).toMatch(/\.dark\s+\.leaflet-tile-pane\s*\{[^}]*filter:/s);
+    expect(css).toMatch(/\.dark\s+\.leaflet-popup-content-wrapper[\s\S]*\.dark\s+\.leaflet-popup-tip/);
   });
 
   it("Login and Signup render forms and authenticate users", async () => {

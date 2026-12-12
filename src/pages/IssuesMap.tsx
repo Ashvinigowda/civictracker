@@ -110,7 +110,7 @@ export default function IssuesMap() {
                   <Card className="true-glass border-0 shadow-2xl rounded-[2rem] overflow-hidden">
                     <CardHeader className="flex flex-row items-center justify-between border-b border-border/20 p-6">
                       <CardTitle className="text-sm font-heading font-bold tracking-widest uppercase bg-primary/10 text-primary px-3 py-1 rounded-md">{selected.id}</CardTitle>
-                      <button onClick={() => setSelected(null)} className="p-2 rounded-full hover:bg-black/5 transition-colors">
+                      <button onClick={() => setSelected(null)} aria-label="Close issue details" className="p-2 rounded-full hover:bg-muted/60 transition-colors">
                         <X className="h-5 w-5 text-muted-foreground hover:text-foreground" />
                       </button>
                     </CardHeader>
@@ -172,7 +172,7 @@ export default function IssuesMap() {
                   className={`w-full text-left p-5 rounded-2xl border flex items-center gap-4 transition-all duration-300 ${
                     selected?.id === issue.id 
                       ? "bg-primary/5 border-primary shadow-md" 
-                      : "bg-background/50 hover:bg-black/5 border-border/50 shadow-sm"
+                      : "bg-background/50 hover:bg-muted/60 border-border/50 shadow-sm"
                   }`}
                 >
                   <div className={`h-12 w-12 rounded-full flex items-center justify-center shadow-sm flex-shrink-0 ${getStatusConfig(issue.status).bgLight}`}>

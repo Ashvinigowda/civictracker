@@ -108,7 +108,7 @@
   }
 
   .civic-badge-progress {
-    @apply bg-amber-100 text-amber-700 font-medium text-xs px-2.5 py-1 rounded-full;
+    @apply bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 font-medium text-xs px-2.5 py-1 rounded-full;
   }
 
   .civic-badge-resolved {
@@ -126,4 +126,14 @@
   .true-glass {
     @apply bg-card/85 dark:bg-card/80 backdrop-blur-xl border border-border/70 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.4)];
   }
+}
+
+.dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
 }
