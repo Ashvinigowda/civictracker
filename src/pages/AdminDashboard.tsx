@@ -9,7 +9,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getIssues, updateIssueStatus, assignIssue, getNotifications, type CivicIssue, type IssueStatus } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import {
-  Shield,
   LayoutDashboard,
   Bell,
   MapPin,
@@ -78,8 +77,8 @@ export default function AdminDashboard() {
       />
       {/* Sidebar */}
       <aside className="w-64 bg-sidebar text-sidebar-foreground flex-shrink-0 hidden md:flex flex-col">
-        <div className="p-5 flex items-center gap-2 font-heading font-bold text-lg text-sidebar-primary-foreground">
-          <Shield className="h-6 w-6" />
+        <div className="p-5 flex items-center gap-2.5 font-heading font-bold text-lg text-sidebar-primary-foreground">
+          <img src="/favicon.png" alt="CivicTrack AI logo" className="h-7 w-7 object-contain dark:brightness-125" />
           CivicTrack Admin
         </div>
         <nav className="flex-1 px-3 space-y-1">
@@ -114,7 +113,7 @@ export default function AdminDashboard() {
         {/* Mobile header */}
         <div className="md:hidden flex items-center justify-between p-4 border-b bg-card">
           <span className="font-heading font-bold text-primary flex items-center gap-2">
-            <Shield className="h-5 w-5" /> Admin
+            <img src="/favicon.png" alt="CivicTrack AI logo" className="h-6 w-6 object-contain dark:brightness-125" /> Admin
           </span>
           <div className="flex items-center gap-2">
             {sidebarItems.map((item) => (

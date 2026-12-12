@@ -1,13 +1,12 @@
-import { Shield } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t bg-slate-50 dark:bg-slate-900 border-border">
+    <footer className="mt-auto border-t bg-card text-card-foreground border-border">
       <div className="container mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 font-heading font-bold text-xl text-primary">
-            <Shield className="h-6 w-6" />
+          <div className="flex items-center gap-2.5 font-heading font-bold text-xl text-primary">
+            <img src="/favicon.png" alt="CivicTrack AI logo" className="h-7 w-7 object-contain dark:brightness-125" />
             <span>CivicTrack AI</span>
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
@@ -43,8 +42,14 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-border py-6 text-center text-xs text-muted-foreground bg-card/50">
-        © 2026 CivicTrack AI. All rights reserved.
+      <div className="border-t border-border py-6 bg-muted/30">
+        <div className="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+          <span>© 2026 CivicTrack AI. All rights reserved.</span>
+          <div className="flex items-center gap-6">
+            <Link to="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>
+          </div>
+        </div>
       </div>
     </footer>
   );

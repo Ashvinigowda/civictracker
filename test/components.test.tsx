@@ -31,6 +31,7 @@ describe("Core UI components", () => {
     );
 
     expect(screen.getByText("CivicTrack AI")).toBeInTheDocument();
+    expect(screen.getByAltText("CivicTrack AI logo")).toHaveAttribute("src", "/favicon.png");
     expect(screen.getAllByText("Home").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Report Issue").length).toBe(1);
     expect(
@@ -43,16 +44,22 @@ describe("Core UI components", () => {
     expect(screen.getByText("Dark Mode")).toBeInTheDocument();
   });
 
-  it("Footer renders brand, quick links, and support contact info", () => {
-    render(
+  it("Footer renders brand, quick links, legal links, support contact info, and theme-matched surface", () => {
+    const { container } = render(
       <MemoryRouter>
         <Footer />
       </MemoryRouter>
     );
 
+    const footer = container.querySelector("footer");
+    expect(footer).toHaveClass("bg-card", "text-card-foreground");
+    expect(footer?.className).not.toContain("dark:bg-slate-900");
     expect(screen.getByText("CivicTrack AI")).toBeInTheDocument();
+    expect(screen.getByAltText("CivicTrack AI logo")).toHaveAttribute("src", "/favicon.png");
     expect(screen.getByText(/support@civictrack\.ai/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Issues Map" })).toHaveAttribute("href", "/map");
+    expect(screen.getAllByRole("link", { name: "Privacy Policy" })[0]).toHaveAttribute("href", "/privacy");
+    expect(screen.getAllByRole("link", { name: "Terms of Service" })[0]).toHaveAttribute("href", "/terms");
   });
 
   it("Layout wraps children between Navbar and Footer", () => {

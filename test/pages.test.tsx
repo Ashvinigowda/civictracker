@@ -13,6 +13,8 @@ import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
 import AdminDashboard from "@/pages/AdminDashboard";
 import MemberDashboard from "@/pages/MemberDashboard";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
 import NotFound from "@/pages/NotFound";
 import App from "@/App";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -72,7 +74,7 @@ describe("Pages and endpoints", () => {
     renderWithProviders(<Index />, ["/"]);
 
     expect(screen.getByText(/Report Civic/i)).toBeInTheDocument();
-    const images = screen.getAllByRole("img");
+    const images = within(screen.getByRole("main")).getAllByRole("img");
     expect(images.map((img) => img.getAttribute("src"))).toEqual([
       "/images/hero-pothole.jpg",
       "/images/step-upload.jpg",
@@ -249,6 +251,16 @@ describe("Pages and endpoints", () => {
         name: /switch to dark mode/i,
       })
     ).toBeInTheDocument();
+  });
+
+  it("PrivacyPolicy and TermsOfService render legal pages with SEO metadata", () => {
+    renderWithProviders(<PrivacyPolicy />, ["/privacy"]);
+    expect(screen.getByRole("heading", { name: "Privacy Policy" })).toBeInTheDocument();
+    expect(document.title).toBe("Privacy Policy | CivicTrack AI");
+
+    renderWithProviders(<TermsOfService />, ["/terms"]);
+    expect(screen.getByRole("heading", { name: "Terms of Service" })).toBeInTheDocument();
+    expect(document.title).toBe("Terms of Service | CivicTrack AI");
   });
 
   it("NotFound renders 404 page with noindex meta tag", () => {

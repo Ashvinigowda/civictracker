@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { Shield, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -19,8 +19,8 @@ export function Navbar() {
   return (
     <nav className="sticky top-6 z-50 mx-4 lg:mx-auto w-[96%] max-w-[70rem] true-glass rounded-full mb-6">
       <div className="flex items-center justify-between h-14 px-6">
-        <Link to="/" className="flex items-center gap-2 font-heading font-semibold text-lg text-primary hover:opacity-80 transition-opacity duration-300">
-          <Shield className="h-5 w-5" />
+        <Link to="/" className="flex items-center gap-2.5 font-heading font-semibold text-lg text-primary hover:opacity-80 transition-opacity duration-300">
+          <img src="/favicon.png" alt="CivicTrack AI logo" className="h-7 w-7 object-contain dark:brightness-125" />
           <span>CivicTrack AI</span>
         </Link>
 
