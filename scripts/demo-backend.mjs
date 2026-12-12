@@ -15,7 +15,7 @@ const issues = [
     date: "2026-02-15",
     status: "Reported",
     assignedTo: null,
-    image: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?w=400&q=80",
+    image: "/images/issue-pothole-1.jpg",
   },
   {
     id: "CIV-1002",
@@ -27,7 +27,7 @@ const issues = [
     date: "2026-02-18",
     status: "In Progress",
     assignedTo: "BBMP",
-    image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=400&q=80",
+    image: "/images/issue-garbage-1.jpg",
   },
   {
     id: "CIV-1003",
@@ -39,7 +39,7 @@ const issues = [
     date: "2026-02-20",
     status: "Assigned",
     assignedTo: "BWSSB",
-    image: "https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=400&q=80",
+    image: "/images/issue-water-leak.jpg",
   },
   {
     id: "CIV-1004",
@@ -51,7 +51,7 @@ const issues = [
     date: "2026-02-22",
     status: "Resolved",
     assignedTo: "BESOM",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&q=80",
+    image: "/images/issue-streetlight.jpg",
   },
   {
     id: "CIV-1005",
@@ -63,7 +63,7 @@ const issues = [
     date: "2026-02-25",
     status: "In Progress",
     assignedTo: "BBMP",
-    image: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?w=400&q=80",
+    image: "/images/issue-pothole-2.jpg",
   },
   {
     id: "CIV-1006",
@@ -75,7 +75,7 @@ const issues = [
     date: "2026-02-28",
     status: "Reported",
     assignedTo: null,
-    image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=400&q=80",
+    image: "/images/issue-dumping.jpg",
   },
 ];
 
@@ -184,7 +184,7 @@ const server = http.createServer(async (req, res) => {
       date: new Date().toISOString().split("T")[0],
       status: "Reported",
       assignedTo: null,
-      image: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?w=400&q=80",
+      image: "/images/issue-pothole-1.jpg",
     };
     issues.unshift(created);
     addNotification(`New complaint #${created.id} has been registered successfully`);

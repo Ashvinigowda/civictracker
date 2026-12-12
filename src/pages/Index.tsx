@@ -18,9 +18,27 @@ import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 
 const steps = [
-  { icon: Camera, title: "Upload Photo", desc: "Snap a photo of the civic issue you've spotted." },
-  { icon: Cpu, title: "System Detects Issue", desc: "AI analyzes and categorizes the problem automatically." },
-  { icon: CheckCircle2, title: "Authorities Resolve It", desc: "The issue is assigned and tracked until resolved." },
+  {
+    icon: Camera,
+    title: "Upload Photo",
+    desc: "Snap a photo of the civic issue you've spotted.",
+    image: "/images/step-upload.jpg",
+    imageAlt: "Citizen taking a photo of a city scene with a smartphone",
+  },
+  {
+    icon: Cpu,
+    title: "System Detects Issue",
+    desc: "AI analyzes and categorizes the problem automatically.",
+    image: "/images/step-detect.jpg",
+    imageAlt: "Street monitoring cameras installed on a pole",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Authorities Resolve It",
+    desc: "The issue is assigned and tracked until resolved.",
+    image: "/images/step-resolve.jpg",
+    imageAlt: "Municipal road crew patching potholes on a street",
+  },
 ];
 
 const containerVariants = {
@@ -121,11 +139,14 @@ export default function Index() {
               transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
               className="relative hidden lg:block"
             >
-              <div className="aspect-[4/5] rounded-[2rem] overflow-hidden relative true-glass border border-white/5 shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent mix-blend-overlay"></div>
-                {/* Abstract visualization instead of generic cards */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-primary/10 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-8 left-8 right-8 true-glass rounded-2xl p-6">
+              <div className="aspect-[4/5] rounded-[2rem] overflow-hidden relative border border-border/50 shadow-2xl">
+                <img
+                  src="/images/hero-pothole.jpg"
+                  alt="Reported asphalt pothole on city street"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                <div className="absolute bottom-8 left-8 right-8 bg-background/85 backdrop-blur-md border border-border/50 rounded-2xl p-6 shadow-lg">
                   <div className="flex items-center gap-4 mb-4">
                     <div className="h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center">
                       <Camera className="h-6 w-6 text-primary" />
@@ -194,9 +215,16 @@ export default function Index() {
                 transition={{ duration: 0.7, ease: "easeOut" }}
                 className={`flex flex-col gap-12 items-center ${i % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}
               >
-                <div className="w-full md:w-1/2 aspect-square md:aspect-[4/3] rounded-[2rem] true-glass relative flex items-center justify-center overflow-hidden group">
-                  <div className="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-colors duration-500"></div>
-                  <s.icon className="h-24 w-24 text-primary opacity-80 group-hover:scale-110 transition-transform duration-700 ease-out" />
+                <div className="w-full md:w-1/2 aspect-square md:aspect-[4/3] rounded-[2rem] border border-border/50 shadow-xl relative flex items-center justify-center overflow-hidden group">
+                  <img
+                    src={s.image}
+                    alt={s.imageAlt}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                  <div className="absolute bottom-5 left-5 h-12 w-12 rounded-2xl bg-background/85 backdrop-blur-md border border-border/50 flex items-center justify-center shadow-md">
+                    <s.icon className="h-6 w-6 text-primary" />
+                  </div>
                 </div>
                 <div className="w-full md:w-1/2 flex flex-col justify-center">
                   <span className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4 block">Step 0{i + 1}</span>

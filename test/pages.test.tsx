@@ -20,7 +20,7 @@ vi.mock("react-leaflet", () => ({
   MapContainer: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="leaflet-map">{children}</div>
   ),
-  TileLayer: () => <div data-testid="tile-layer" />,
+  TileLayer: ({ url }: { url: string }) => <div data-testid="tile-layer" data-url={url} />,
   Marker: ({
     children,
     eventHandlers,
@@ -66,6 +66,16 @@ describe("Pages and endpoints", () => {
     renderWithProviders(<Index />, ["/"]);
 
     expect(screen.getByText(/Report Civic/i)).toBeInTheDocument();
+    const images = screen.getAllByRole("img");
+    expect(images.map((img) => img.getAttribute("src"))).toEqual([
+      "/images/hero-pothole.jpg",
+      "/images/step-upload.jpg",
+      "/images/step-detect.jpg",
+      "/images/step-resolve.jpg",
+    ]);
+    for (const issue of mockIssues) {
+      expect(issue.image).toMatch(/^\/images\/.+\.jpg$/);
+    }
     await waitFor(() => {
       expect(screen.getByText("Total Reported")).toBeInTheDocument();
       expect(screen.getByText(String(mockIssues.length))).toBeInTheDocument();
@@ -127,6 +137,12 @@ describe("Pages and endpoints", () => {
   it("IssuesMap renders markers and opens issue details on marker click", async () => {
     vi.spyOn(api, "getIssues").mockResolvedValueOnce(mockIssues.slice(0, 2));
     renderWithProviders(<IssuesMap />, ["/map"]);
+
+    const tileLayer = await screen.findByTestId("tile-layer");
+    expect(tileLayer).toHaveAttribute(
+      "data-url",
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+    );
 
     const markers = await screen.findAllByTestId("map-marker");
     expect(markers).toHaveLength(2);

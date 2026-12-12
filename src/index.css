@@ -122,4 +122,8 @@
   .glass-panel {
     @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
   }
+
+  .true-glass {
+    @apply bg-card/85 dark:bg-card/80 backdrop-blur-xl border border-border/70 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.4)];
+  }
 }

@@ -64,7 +64,7 @@ export function Navbar() {
         <motion.div 
           initial={{ opacity: 0, y: -10 }} 
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden border-t border-white/10 px-4 py-4 space-y-2 rounded-b-2xl"
+          className="md:hidden border-t border-border/50 px-4 py-4 space-y-2 rounded-b-2xl"
         >
           {navLinks.map((l) => (
             <Link
@@ -74,7 +74,7 @@ export function Navbar() {
               className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                 location.pathname === l.to
                   ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-white/5"
+                  : "text-muted-foreground hover:bg-muted/60"
               }`}
             >
               {l.label}
