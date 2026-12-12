@@ -1,7 +1,8 @@
-import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { I18nextProvider } from "react-i18next";
+import { ThemeProvider } from "next-themes";
 import i18n from "@/i18n";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -9,11 +10,14 @@ import { Layout } from "@/components/Layout";
 import { NavLink } from "@/components/NavLink";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { SEO } from "@/components/SEO";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import App from "@/App";
 
 describe("Core UI components", () => {
   beforeEach(() => {
     document.head.innerHTML = "";
     document.title = "";
+    document.documentElement.classList.remove("dark");
     localStorage.clear();
   });
 
@@ -98,5 +102,62 @@ describe("Core UI components", () => {
     expect(
       document.head.querySelector('meta[property="og:image"]')?.getAttribute("content")
     ).toMatch(/\/dashboard\.png$/);
+  });
+
+  it("ThemeToggle always has an accessible name, toggles dark class, and respects system-dark resolution", async () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query === "(prefers-color-scheme: dark)",
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      render(
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <ThemeToggle />
+        </ThemeProvider>
+      );
+
+      const toggle = await screen.findByRole("button", { name: /switch to light mode/i });
+      expect(document.documentElement).toHaveClass("dark");
+
+      fireEvent.click(toggle);
+      expect(await screen.findByRole("button", { name: /switch to dark mode/i })).toBeInTheDocument();
+      expect(document.documentElement).not.toHaveClass("dark");
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
+  it("ThemeToggle renders visible label in span alongside aria-label when showLabel is true", async () => {
+    render(
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+        <ThemeToggle showLabel variant="outline" className="custom-toggle" />
+      </ThemeProvider>
+    );
+
+    const toggle = await screen.findByRole("button", { name: /switch to dark mode/i });
+    expect(toggle).toHaveClass("custom-toggle");
+    expect(screen.getByText("Dark Mode")).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(await screen.findByRole("button", { name: /switch to light mode/i })).toBeInTheDocument();
+    expect(screen.getByText("Light Mode")).toBeInTheDocument();
+  });
+
+  it("App mounts ThemeProvider and honors persisted dark theme in localStorage", async () => {
+    localStorage.setItem("theme", "dark");
+    window.history.pushState({}, "", "/");
+    render(<App />);
+
+    await waitFor(() => {
+      expect(document.documentElement).toHaveClass("dark");
+    });
   });
 });
