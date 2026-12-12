@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Shield, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -51,6 +52,7 @@ export function Navbar() {
               Admin
             </Button>
           </Link>
+          <ThemeToggle className="ml-1 rounded-full" />
         </div>
 
         {/* Mobile toggle */}
@@ -85,6 +87,7 @@ export function Navbar() {
               Admin
             </Button>
           </Link>
+          <ThemeToggle showLabel variant="outline" className="w-full justify-start rounded-xl" />
         </motion.div>
       )}
     </nav>

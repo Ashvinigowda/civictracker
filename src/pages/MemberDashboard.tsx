@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { type IssueStatus } from "@/data/mockData";
 import { getIssues, updateIssueStatus } from "@/lib/api";
@@ -61,6 +62,7 @@ export default function MemberDashboard() {
         <h1 className="text-2xl font-heading font-bold">Member Dashboard</h1>
         <div className="flex items-center gap-4">
           <span className="text-sm text-muted-foreground">Logged in as <b>{user?.name}</b> ({user?.role})</span>
+          <ThemeToggle variant="outline" />
           <Button variant="outline" size="sm" onClick={logout}>
             <LogOut className="h-4 w-4 mr-2" /> Logout
           </Button>

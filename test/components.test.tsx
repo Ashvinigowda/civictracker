@@ -21,20 +21,26 @@ describe("Core UI components", () => {
     localStorage.clear();
   });
 
-  it("Navbar renders navigation links and toggles mobile menu", () => {
+  it("Navbar renders navigation links and toggles mobile menu", async () => {
     render(
-      <MemoryRouter initialEntries={["/report"]}>
-        <Navbar />
-      </MemoryRouter>
+      <ThemeProvider attribute="class" defaultTheme="light">
+        <MemoryRouter initialEntries={["/report"]}>
+          <Navbar />
+        </MemoryRouter>
+      </ThemeProvider>
     );
 
     expect(screen.getByText("CivicTrack AI")).toBeInTheDocument();
     expect(screen.getAllByText("Home").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Report Issue").length).toBe(1);
+    expect(
+      await screen.findByRole("button", { name: /switch to dark mode/i })
+    ).toBeInTheDocument();
 
     const toggleButton = screen.getByRole("button", { name: "" });
     fireEvent.click(toggleButton);
     expect(screen.getAllByText("Report Issue").length).toBe(2);
+    expect(screen.getByText("Dark Mode")).toBeInTheDocument();
   });
 
   it("Footer renders brand, quick links, and support contact info", () => {

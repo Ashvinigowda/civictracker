@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ThemeProvider } from "next-themes";
 import Index from "@/pages/Index";
 import ReportIssue from "@/pages/ReportIssue";
 import TrackComplaint from "@/pages/TrackComplaint";
@@ -45,11 +46,13 @@ function renderWithProviders(ui: React.ReactNode, initialEntries = ["/"]) {
   });
 
   return render(
-    <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={initialEntries}>
-        <AuthProvider>{ui}</AuthProvider>
-      </MemoryRouter>
-    </QueryClientProvider>
+    <ThemeProvider attribute="class" defaultTheme="light">
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={initialEntries}>
+          <AuthProvider>{ui}</AuthProvider>
+        </MemoryRouter>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
 
@@ -207,6 +210,11 @@ describe("Pages and endpoints", () => {
     renderWithProviders(<AdminDashboard />, ["/admin"]);
     expect(await screen.findByText("CivicTrack Admin")).toBeInTheDocument();
     expect(await screen.findByText("CIV-1001")).toBeInTheDocument();
+    const adminThemeToggles = await screen.findAllByRole("button", {
+      name: /switch to dark mode/i,
+    });
+    expect(adminThemeToggles).toHaveLength(2);
+    expect(screen.getByText("Dark Mode")).toBeInTheDocument();
 
     localStorage.setItem(
       "auth",
@@ -215,8 +223,13 @@ describe("Pages and endpoints", () => {
         token: "mem-tok",
       })
     );
-    renderWithProviders(<MemberDashboard />, ["/member"]);
+    const memberView = renderWithProviders(<MemberDashboard />, ["/member"]);
     expect(await screen.findByText("Member Dashboard")).toBeInTheDocument();
+    expect(
+      await within(memberView.container).findByRole("button", {
+        name: /switch to dark mode/i,
+      })
+    ).toBeInTheDocument();
   });
 
   it("NotFound renders 404 page with noindex meta tag", () => {

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Link } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -101,6 +102,7 @@ export default function AdminDashboard() {
           <div className="px-3 py-2 text-sm text-sidebar-foreground/70 truncate">
             Logged in as <b>{user?.name}</b>
           </div>
+          <ThemeToggle showLabel className="w-full justify-start text-sidebar-foreground/70 hover:text-sidebar-foreground" />
           <Button variant="ghost" size="sm" className="w-full justify-start text-sidebar-foreground/70 hover:text-sidebar-foreground" onClick={logout}>
             <LogOut className="mr-2 h-4 w-4" /> Logout
           </Button>
@@ -114,7 +116,7 @@ export default function AdminDashboard() {
           <span className="font-heading font-bold text-primary flex items-center gap-2">
             <Shield className="h-5 w-5" /> Admin
           </span>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
             {sidebarItems.map((item) => (
               <button
                 key={item.id}
@@ -124,6 +126,7 @@ export default function AdminDashboard() {
                 <item.icon className="h-5 w-5" />
               </button>
             ))}
+            <ThemeToggle />
           </div>
         </div>
 
